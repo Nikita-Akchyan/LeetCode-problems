@@ -1,0 +1,18 @@
+class Solution(object):
+    def twoSum(self, nums, target):
+        """
+        :type nums: List[int]
+        :type target: int
+        :rtype: List[int]
+        """
+        seen = []
+        for number in nums:
+            complement = target - number
+            if complement == number:
+                if complement in seen:
+                    index = nums.index(number)
+                    return [index, nums.index(number, index + 1)]
+            print('test')
+            if complement in seen:
+                return [nums.index(number), nums.index(complement)]
+            seen.append(number)
